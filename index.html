@@ -405,6 +405,50 @@ footer p { font-size: .88rem; opacity: .85; }
 @media (max-width: 480px) {
   .hero-logo { width: 100px; height: 100px; padding: 10px; }
 }
+  /* Logo putih di dalam lingkaran */
+.hero-logo {
+  width: 130px; height: 130px;
+  margin: 0 auto 24px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--biru);            /* lingkaran biru solid */
+  border: 3px solid #fff;             /* cincin putih */
+  border-radius: 50%;
+  padding: 22px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28),
+              0 0 0 8px rgba(255, 255, 255, 0.15);
+  animation: logoMasuk 1s cubic-bezier(.22,1,.36,1) both,
+             logoBob 4s ease-in-out 1s infinite;
+}
+
+.hero-logo img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  /* membuat logo menjadi putih solid */
+  filter: brightness(0) invert(1)
+          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+  transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+}
+
+.hero-logo:hover img {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+@keyframes logoMasuk {
+  from { opacity: 0; transform: translateY(-30px) scale(0.7); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes logoBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@media (max-width: 480px) {
+  .hero-logo {
+    width: 100px;
+    height: 100px;
+    padding: 16px;
+  }
+}
 </style>
 </head>
 <body>
