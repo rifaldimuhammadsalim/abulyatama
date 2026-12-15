@@ -983,6 +983,48 @@ footer p { font-size: .88rem; opacity: .85; }
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
+  /* ====== GALERI GESER ====== */
+const trackGaleri = document.getElementById('galeriTrack');
+const dotsGaleri  = document.getElementById('galeriDots');
+
+function geserGaleri(arah) {
+  const item = trackGaleri.querySelector('.galeri-item');
+  if (!item) return;
+  const lebar = item.offsetWidth + 20; // termasuk gap
+  trackGaleri.scrollBy({ left: arah * lebar, behavior: 'smooth' });
+}
+
+/* buat dots sesuai jumlah item */
+function buatDots() {
+  const items = trackGaleri.querySelectorAll('.galeri-item');
+  dotsGaleri.innerHTML = '';
+  items.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Ke slide ' + (i + 1));
+    b.addEventListener('click', () => {
+      const item = items[i];
+      trackGaleri.scrollTo({ left: item.offsetLeft - trackGaleri.offsetLeft, behavior: 'smooth' });
+    });
+    dotsGaleri.appendChild(b);
+  });
+}
+
+/* update dot aktif saat digeser */
+function updateDots() {
+  const items = trackGaleri.querySelectorAll('.galeri-item');
+  const dots  = dotsGaleri.querySelectorAll('button');
+  const posisi = trackGaleri.scrollLeft;
+  let aktif = 0;
+  items.forEach((item, i) => {
+    if (item.offsetLeft - trackGaleri.offsetLeft <= posisi + 40) aktif = i;
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === aktif));
+}
+
+buatDots();
+trackGaleri.addEventListener('scroll', updateDots);
+window.addEventListener('resize', buatDots);
+updateDots();
 </script>
 
 </body>
